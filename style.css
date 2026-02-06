@@ -240,13 +240,6 @@ body {
     transform: scale(1);
 }
 
-.card-day {
-    font-family: 'Cinzel', serif;
-    font-size: 1.5rem;
-    color: var(--glow-blue);
-    margin-bottom: 0.5rem;
-}
-
 
 
 .card-icon {
@@ -330,16 +323,6 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-}
-
-#modal-day {
-    font-family: 'Cinzel', serif;
-    font-size: 2.2rem;
-    color: var(--glow-blue);
-    border-bottom: 2px solid var(--accent-blue);
-    display: inline-block;
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.5rem;
 }
 
 .rose-icon {
