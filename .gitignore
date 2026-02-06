@@ -1,0 +1,30 @@
+# System files
+.DS_Store
+.Trash
+
+# Environment variables
+.env
+
+# Dependencies
+/node_modules
+/bower_components
+
+# Build files
+/build
+/dist
+/out
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Other
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

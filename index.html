@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Blue Rose | Valentines Week</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400&family=Great+Vibes&display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="flower-loader">
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="petal"></div>
+            <div class="center"></div>
+        </div>
+        <p>Unveiling the Mystery...</p>
+    </div>
+
+    <!-- 3D Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Original Background (optional fallback or underlay) -->
+    <div class="background-container">
+        <div class="overlay"></div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <header class="hero">
+            <h1 class="title">The Blue Rose</h1>
+            <p class="subtitle">A Valentine's Week of Mystery & Magic</p>
+            <div class="scroll-indicator">
+                <span>Explore</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </header>
+
+
+
+        <section id="timeline" class="timeline-section">
+            <div class="cards-container">
+                <!-- Cards will be injected by JS -->
+            </div>
+        </section>
+
+        <div id="quote-modal" class="modal hidden">
+            <div class="modal-content glass">
+                <span class="close-btn">&times;</span>
+                <h2 id="modal-day">Day Name</h2>
+
+                <div class="quote-container">
+                    <i class="fas fa-quote-left quote-icon"></i>
+                    <p id="modal-quote">Quote goes here...</p>
+                    <i class="fas fa-quote-right quote-icon"></i>
+                </div>
+                <div class="rose-icon">🌹</div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <p>With 💙 for You | 2026</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

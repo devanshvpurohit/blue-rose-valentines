@@ -1,0 +1,448 @@
+:root {
+    --primary-blue: #0A1A2F;
+    --accent-blue: #2E86DE;
+    --glow-blue: #54A0FF;
+    --silver: #C8D6E5;
+    --text-white: #F1F2F6;
+    --glass-bg: rgba(10, 26, 47, 0.7);
+    --glass-border: rgba(46, 134, 222, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Lato', sans-serif;
+    color: var(--text-white);
+    background-color: var(--primary-blue);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Loader */
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1s ease;
+}
+
+.flower-loader {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    animation: spin 3s linear infinite;
+}
+
+.flower-loader .petal {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: var(--glow-blue);
+    border-radius: 50% 0 50% 0;
+    box-shadow: 0 0 10px var(--glow-blue);
+}
+
+.flower-loader .petal:nth-child(1) {
+    top: 0;
+    left: 20px;
+    transform: rotate(0deg);
+}
+
+.flower-loader .petal:nth-child(2) {
+    top: 10px;
+    right: 0;
+    transform: rotate(72deg);
+}
+
+.flower-loader .petal:nth-child(3) {
+    bottom: 0;
+    right: 5px;
+    transform: rotate(144deg);
+}
+
+.flower-loader .petal:nth-child(4) {
+    bottom: 0;
+    left: 5px;
+    transform: rotate(216deg);
+}
+
+.flower-loader .petal:nth-child(5) {
+    top: 10px;
+    left: 0;
+    transform: rotate(288deg);
+}
+
+.flower-loader .center {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 20px;
+    height: 20px;
+    background: var(--silver);
+    border-radius: 50%;
+    box-shadow: 0 0 15px var(--silver);
+}
+
+#loader p {
+    margin-top: 20px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--silver);
+    animation: pulse 2s infinite;
+}
+
+/* Backgrounds */
+#canvas-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
+.background-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('assets/bg.png') no-repeat center center/cover;
+    z-index: -2;
+    opacity: 0.5;
+    /* Blend with 3D canvas */
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, transparent 0%, #000 90%);
+}
+
+/* Main Layout */
+.container {
+    position: relative;
+    z-index: 10;
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 5rem;
+    color: var(--glow-blue);
+    text-shadow: 0 0 20px var(--accent-blue);
+    margin-bottom: 1rem;
+    opacity: 0;
+    animation: fadeInDown 1.5s ease forwards 0.5s;
+}
+
+.subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--silver);
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: fadeInUp 1.5s ease forwards 1s;
+}
+
+
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: var(--silver);
+    font-family: 'Cinzel', serif;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards 2s;
+    cursor: pointer;
+}
+
+.scroll-indicator i {
+    margin-top: 10px;
+    animation: bounce 2s infinite;
+}
+
+/* Timeline/Cards */
+.timeline-section {
+    min-height: 100vh;
+    padding: 4rem 0;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 3rem;
+    padding: 2rem;
+}
+
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 30px rgba(46, 134, 222, 0.5);
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    opacity: 0;
+    transform: scale(0.5);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.card:hover::before {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.card-day {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--glow-blue);
+    margin-bottom: 0.5rem;
+}
+
+
+
+.card-icon {
+    font-size: 2rem;
+    margin-top: 1rem;
+    color: var(--accent-blue);
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    z-index: 2000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.modal.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, rgba(10, 26, 47, 0.95), rgba(0, 0, 0, 0.9));
+    border: 2px solid var(--glow-blue);
+    padding: 3rem;
+    border-radius: 20px;
+    max-width: 600px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 0 50px rgba(46, 134, 222, 0.3);
+    transform: scale(0.8);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal.active .modal-content {
+    transform: scale(1);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: var(--silver);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close-btn:hover {
+    color: var(--glow-blue);
+}
+
+.quote-container {
+    margin: 2rem 0;
+    position: relative;
+}
+
+.quote-icon {
+    font-size: 1.5rem;
+    color: var(--accent-blue);
+    opacity: 0.5;
+}
+
+#modal-quote {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    line-height: 1.6;
+    color: var(--text-white);
+    margin: 1rem 0;
+    min-height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#modal-day {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    color: var(--glow-blue);
+    border-bottom: 2px solid var(--accent-blue);
+    display: inline-block;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.rose-icon {
+    font-size: 3rem;
+    margin-top: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounce {
+
+    0%,
+    20%,
+    50%,
+    80%,
+    100% {
+        transform: translateY(0);
+    }
+
+    40% {
+        transform: translateY(10px);
+    }
+
+    60% {
+        transform: translateY(5px);
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .title {
+        font-size: 3.5rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .card {
+        padding: 1.5rem;
+    }
+}
